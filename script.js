@@ -77,7 +77,7 @@ function postTemplate(p) {
         </div>
         <h3 class="post-title">${escapeHtml(p.title)}</h3>
         ${p.text ? `<p class="post-text">${escapeHtml(p.text)}</p>` : ""}
-        ${p.image ? `<img class="post-image" src="${p.image}" alt="" loading="lazy" />` : ""}
+        ${p.image ? `<img class="post-image" src="${p.image}" alt="" loading="lazy" onerror="this.remove()" />` : ""}
         <div class="post-actions">
           <button class="action" data-action="comment">${icons.comment} ${p.comments} Comments</button>
           <button class="action" data-action="share">${icons.share} Share</button>
