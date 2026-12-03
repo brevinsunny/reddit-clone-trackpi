@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Reddit Clone – Home</title>
+  <title>Reddit Clone git– Home</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -24,9 +24,46 @@
   </header>
 
   <div class="layout">
+    <nav class="sidebar-left" aria-label="Main">
+      <a class="nav-item active" href="#">Home</a>
+      <a class="nav-item" href="#">Popular</a>
+      <a class="nav-item" href="#">Explore</a>
+      <a class="nav-item" href="#">All</a>
+      <hr />
+      <p class="nav-heading">Communities</p>
+      <a class="nav-item" href="#">r/travel</a>
+      <a class="nav-item" href="#">r/food</a>
+      <a class="nav-item" href="#">r/science</a>
+      <a class="nav-item" href="#">r/pics</a>
+      <a class="nav-item" href="#">r/AskReddit</a>
+    </nav>
+
     <main class="feed" aria-label="Posts">
+      <div class="sort-bar">
+        <button class="chip active" type="button">Best</button>
+        <button class="chip" type="button">Hot</button>
+        <button class="chip" type="button">New</button>
+        <button class="chip" type="button">Top</button>
+      </div>
       <div id="feed"></div>
     </main>
+
+    <aside class="sidebar-right">
+      <section class="card">
+        <h2>Home</h2>
+        <p>Your personal front page. Come here to check in with your favorite communities.</p>
+        <button class="btn btn-primary full" type="button">Create Post</button>
+        <button class="btn btn-outline full" type="button">Create Community</button>
+      </section>
+      <section class="card">
+        <h2>Trending today</h2>
+        <ul class="trending">
+          <li><a href="#">Best train journeys in the world</a></li>
+          <li><a href="#">Street food you must try</a></li>
+          <li><a href="#">Bike lanes in your city</a></li>
+        </ul>
+      </section>
+    </aside>
   </div>
 
   <script src="script.js"></script>
