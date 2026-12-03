@@ -145,3 +145,10 @@ feedEl.addEventListener("click", (e) => {
       break;
   }
 });
+
+document.querySelector(".sort-bar").addEventListener("click", (e) => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  chip.classList.add("active");
+});
