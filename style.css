@@ -184,3 +184,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .trending { list-style: none; margin: 0; padding: 0; }
 .trending li a { display: block; padding: 6px 0; }
 .trending li a:hover { text-decoration: underline; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px;
+  transform: translate(-50%, 20px);
+  padding: 10px 18px; border-radius: 6px;
+  background: var(--text); color: var(--surface);
+  font-weight: 700; opacity: 0; pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }

@@ -92,3 +92,56 @@ function renderFeed() {
 }
 
 renderFeed();
+
+const toastEl = document.getElementById("toast");
+
+function renderPost(id) {
+  const post = posts.find(p => p.id === id);
+  const old = feedEl.querySelector(`[data-id="${id}"]`);
+  old.outerHTML = postTemplate(post);
+}
+
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => toastEl.classList.remove("show"), 1800);
+}
+
+feedEl.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-action]");
+  if (!btn) return;
+  const id = Number(btn.closest(".post").dataset.id);
+  const s = state[id];
+
+  switch (btn.dataset.action) {
+    case "up":
+      s.vote = s.vote === 1 ? 0 : 1;
+      renderPost(id);
+      break;
+    case "down":
+      s.vote = s.vote === -1 ? 0 : -1;
+      renderPost(id);
+      break;
+    case "save":
+      s.saved = !s.saved;
+      renderPost(id);
+      showToast(s.saved ? "Post saved" : "Post unsaved");
+      break;
+    case "share": {
+      const link = `${location.href.split("#")[0]}#post-${id}`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(link).then(
+          () => showToast("Link copied"),
+          () => showToast("Could not copy link")
+        );
+      } else {
+        showToast("Copy not supported in this browser");
+      }
+      break;
+    }
+    case "comment":
+      showToast("Comments are not part of this demo");
+      break;
+  }
+});
