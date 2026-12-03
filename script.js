@@ -152,3 +152,23 @@ document.querySelector(".sort-bar").addEventListener("click", (e) => {
   document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
   chip.classList.add("active");
 });
+
+const themeBtn = document.getElementById("theme-toggle");
+const root = document.documentElement;
+
+function applyTheme(theme) {
+  root.setAttribute("data-theme", theme);
+  themeBtn.setAttribute("aria-checked", String(theme === "dark"));
+}
+
+function saveTheme(theme) {
+  try { localStorage.setItem("theme", theme); } catch (e) {}
+}
+
+themeBtn.addEventListener("click", () => {
+  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(next);
+  saveTheme(next);
+});
+
+applyTheme(root.getAttribute("data-theme") || "light");

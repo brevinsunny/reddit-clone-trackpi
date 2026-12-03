@@ -14,6 +14,21 @@
   color-scheme: light;
 }
 
+[data-theme="dark"] {
+  --bg: #030303;
+  --surface: #1a1a1b;
+  --surface-hover: #272729;
+  --border: #343536;
+  --text: #d7dadc;
+  --text-muted: #818384;
+  --accent: #ff5722;
+  --upvote: #ff5722;
+  --downvote: #7193ff;
+  --chip-bg: #272729;
+  --shadow: none;
+  color-scheme: dark;
+}
+
 * { box-sizing: border-box; }
 
 body {
